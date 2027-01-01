@@ -1,7 +1,7 @@
 // Language: Turkish is in the HTML, English in data-en attributes.
 const META = {
   tr: { title: document.title, desc: document.querySelector('meta[name=description]').content },
-  en: { title: 'FIPU Game Studio', desc: 'FIPU is a game studio of seven friends studying Digital Game Design. Our first games are coming soon.' }
+  en: { title: 'FIPU Entertainment', desc: 'FIPU is a game studio of seven friends studying Digital Game Design. Our first games are coming soon.' }
 };
 const nav = document.querySelector('nav');
 const navLabel = { tr: nav.getAttribute('aria-label'), en: nav.dataset.enLabel };
