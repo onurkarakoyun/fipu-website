@@ -45,7 +45,7 @@ main p { margin-inline: auto; color: var(--muted); text-wrap: balance; }
 .games h2 { font-size: clamp(2.75rem, 7.5vw, 5.5rem); max-width: 8em; }
 .games p { margin-top: 1.5rem; max-width: 36ch; font-size: 1.25rem; }
 
-.team { padding-block: clamp(4rem, 9vw, 7rem); }
+.team { padding-block: clamp(4rem, 9vw, 7rem) 2rem; }
 .team h2, .contact h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .team p { margin-top: 1rem; max-width: 42ch; }
 .team ul { margin-top: 3rem; display: grid; gap: 1.5rem; }
@@ -59,7 +59,13 @@ main p { margin-inline: auto; color: var(--muted); text-wrap: balance; }
   .team li:nth-child(-n+3) { grid-column: span 4; }
 }
 
-.contact { background: var(--orange); color: var(--brown); padding-block: clamp(4rem, 9vw, 7rem); }
+/* The dark page warms up into orange; text starts once the orange is solid */
+.contact {
+  --fade: clamp(13rem, 22vw, 20rem);
+  background: linear-gradient(var(--dark), #4A1509 calc(var(--fade) * .25), #8C3817 calc(var(--fade) * .52), #CC6B30 calc(var(--fade) * .78), var(--orange) var(--fade));
+  color: var(--brown);
+  padding-block: var(--fade) clamp(4rem, 9vw, 7rem);
+}
 .mail { display: inline-block; margin-top: 1.25rem; font: 800 clamp(1.75rem, 6vw, 3.75rem)/1.2 var(--body); letter-spacing: -.02em; text-decoration-thickness: .06em; }
 .contact ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2rem; }
 .contact li a { display: inline-flex; align-items: center; gap: .6rem; padding-block: .6rem; font-weight: 700; text-decoration: none; }
